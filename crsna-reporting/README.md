@@ -21,6 +21,16 @@ Customize the installation locations and node IDs in [nodes.mjs](nodes.mjs). Mat
 
 Select an event in **Overview → Priority alerts** or **Fleet → Alerts** to see the waveform, sound labels, timings, and the cues that matched the rule. Alerts appear as soon as a rule fires. Replay becomes available on the same alert when recording finishes, with up to four seconds of audio before the first cue and about three seconds after the last cue while the mic stays on. **View all** in Fleet shows the latest 100 alerts. Clip playback is available on the Mac running the local stack, which retains up to 100 recordings per node.
 
+## Submit a report from a phone on the same Wi-Fi
+
+Connect the phone and Mac to the same Wi-Fi network. Build the self-hosted app first. If the reporting server is already running, stop it with Ctrl+C. On a Mac with Wi-Fi on `en0`, run:
+
+```sh
+CRSNA_PORT=5174 CRSNA_INTAKE_HOST="$(ipconfig getifaddr en0)" npm --prefix crsna-reporting run serve:self-hosted
+```
+
+Open the **Phone reporting form** URL printed in Terminal on the phone. If no phone URL appears, make sure the command finds your Mac’s Wi-Fi address and that your checkout supports `CRSNA_INTAKE_HOST`. Open [Reports on the host](http://127.0.0.1:5174/dashboard/) to see the submission. The Wi-Fi address serves the report form and accepts submissions. The staff dashboard and recordings are available through the loopback address.
+
 ## Optional staff sign-in
 
 1. Create a Firebase project, register a web app, enable the Google sign-in provider, and add the dashboard hostname under **Authentication → Settings → Authorized domains**. Copy the web app configuration. [Firebase setup](https://firebase.google.com/docs/auth/web/google-signin)
@@ -39,6 +49,6 @@ Firebase supplies identity for the dashboard. The host verifies staff access bef
 
 ## Build the public demo
 
-`npm run build:site` packages the hosted reporting Worker. The hosted dashboard uses staff sign-in and the shared database binding. `npm run build:pages` produces a static reporting preview that stores reports in the same browser. Hardware telemetry is available through the local dashboard and ingester.
+`npm run build:pages` produces a static reporting preview that stores reports in the same browser. Hardware telemetry is available through the local dashboard and ingester.
 
-Run `npm test` for reporting, Worker, and telemetry API regression checks.
+Run `npm test` for reporting, staff access, and telemetry API regression checks.

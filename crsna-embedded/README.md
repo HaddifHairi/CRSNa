@@ -25,12 +25,12 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements-yamnet.txt
 ```
 
-Run each command in a separate terminal. Substitute your USB port if it differs.
+Open five tabs in Terminal and change to the repository root in each tab. Run one command per tab. If the web server is already running, leave it open and use four new tabs. Replace `YOUR_ESP32_PORT` with the full port path shown in Arduino IDE.
 
 - `mosquitto -c backend/mosquitto.local.conf`
 - `.venv/bin/python backend/ingest.py`
 - `.venv/bin/python backend/yamnet.py --node CRSNA-001`
-- `.venv/bin/python backend/usb_bridge.py --port /dev/cu.usbserial-120`
+- `.venv/bin/python backend/usb_bridge.py --port YOUR_ESP32_PORT`
 - `npm --prefix crsna-reporting run serve:self-hosted` after [installing and building the dashboard](../crsna-reporting/README.md#run-your-own-installation)
 
 Open **Fleet → CRSNA-001** at `http://127.0.0.1:5173/dashboard/`. Look for **Microphone off** and a heartbeat every five seconds. Connect GPIO27 to ground to start capture. The USB bridge should report about 312 audio packets every five seconds. Leave the mic on for at least four seconds before playing a clear crash or scream clip. **Fleet → Alerts** shows the event as soon as a rule fires. Leave the mic on for about three seconds after the last sound to capture what follows, then play the recording in Fleet. Open GPIO27 again to stop capture. The loopback stack keeps the most recent 100 event recordings per node in SQLite.
@@ -75,7 +75,7 @@ Start the broker, ingester and reporting app as above, then run:
 .venv/bin/python backend/yamnet.py --node CRSNA-001
 ```
 
-The service accepts `--host`, `--port` and `--tls-ca`. It reads the optional `CRSNA_MQTT_USER` and `CRSNA_MQTT_PASSWORD` environment variables. Run one instance per node with Node.js 24 or newer on the Mac. YAMNet scores 975 ms windows every 480 ms and passes the top 28 labels to the simulator's decision and timeline rules. For example, vehicle activity followed by a skid and impact can trigger **Possible vehicle collision**. A strong scream or impact can also trigger a standalone event. Use `--show-scores` to print the top predictions.
+The service accepts `--host`, `--port` and `--tls-ca`. It reads the optional `CRSNA_MQTT_USER` and `CRSNA_MQTT_PASSWORD` environment variables. Run one instance per node with Node.js 24 or newer on the Mac. YAMNet scores 975 ms windows every 480 ms and passes the top 28 labels to the event rules. For example, vehicle activity followed by a skid and impact can trigger **Possible vehicle collision**. A strong scream or impact can also trigger a standalone event. Use `--show-scores` to print the top predictions.
 
 The service publishes the alert as soon as a rule fires, then updates it with the final rule, cue scores and continuous recording. It includes up to four seconds before the first cue and normally closes about three seconds after the last cue. Keep the classifier process running when you close the dashboard.
 

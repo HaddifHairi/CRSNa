@@ -12,7 +12,7 @@ import '../ui.css';
 import './dashboard.css';
 
 const api = '/api/staff/reports';
-const hasNodeTelemetry = !onPages && import.meta.env.MODE !== 'site';
+const hasNodeTelemetry = !onPages;
 const nodes = nodeSites.map(({ location, ...node }) => ({ ...node, site: location }));
 const date = value => new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value));
 const actionLabels = { note: 'Add internal note', edit: 'Edit details', assign: 'Assign to me', start: 'Start work', resolve: 'Resolve', close: 'Close report', duplicate: 'Mark duplicate', reopen: 'Reopen' };

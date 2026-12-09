@@ -15,7 +15,7 @@ sketch="$temp/crsna_node"
 mkdir "$sketch"
 for file in "$project"/firmware/crsna_node/*.{ino,h,cpp}; do
   case "${file##*/}" in
-    local_config.h|recording.h|impact_model.h) continue ;;
+    local_config.h) continue ;;
   esac
   cp "$file" "$sketch/"
 done

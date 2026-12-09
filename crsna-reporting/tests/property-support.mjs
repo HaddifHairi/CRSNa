@@ -14,33 +14,3 @@ export function reportDatabase() {
   }
   return db;
 }
-
-export function d1Adapter(db, beforeBatch = () => {}) {
-  return {
-    prepare(sql) {
-      const stmt = db.prepare(sql);
-      function bound(values) {
-        return {
-          sql,
-          bind: (...params) => bound(params),
-          first: () => stmt.get(...values) ?? null,
-          all: () => ({ results: stmt.all(...values) }),
-          run: () => ({ meta: stmt.run(...values) }),
-        };
-      }
-      return bound([]);
-    },
-    async batch(statements) {
-      await beforeBatch(statements);
-      db.exec('BEGIN');
-      try {
-        const results = statements.map(stmt => stmt.sql.startsWith('SELECT') ? stmt.all() : stmt.run());
-        db.exec('COMMIT');
-        return results;
-      } catch (error) {
-        db.exec('ROLLBACK');
-        throw error;
-      }
-    },
-  };
-}
