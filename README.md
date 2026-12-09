@@ -2,7 +2,7 @@
 
 CRSNa is a course project for **EL5183 IoT Applications and Systems** at **Institut Teknologi Bandung**, led by **Dr Hamonangan Situmorang**.
 
-The project explores how an IoT safety node can send acoustic event telemetry to a staff dashboard. It also gives people a way to report issues manually. The prototype brings together ESP32 firmware, a protocol lab, and a web demo set around ITB’s Ganesha campus.
+The project explores how an IoT safety node can send acoustic event telemetry to a staff dashboard. It also gives people a way to report issues manually. The prototype pairs ESP32 firmware with a reporting form and staff dashboard set around ITB’s Ganesha campus.
 
 ## Try the reporting demo
 
@@ -22,6 +22,6 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open the [local preview](http://127.0.0.1:8000/CRSNa/?node=CRSNA-001).
 
-## How the IoT prototype fits together
+## Run CRSNa with an ESP32
 
-The ESP32 prototype sends node heartbeats and acoustic event metadata over MQTT. The local backend ingests that telemetry for the dashboard. A separate protocol lab sends the same synthetic events over MQTT, CoAP, and HTTP to compare how each transport handles delivery and message protection.
+Use the [self-hosted installation guide](https://github.com/HaddifHairi/CRSNa/tree/self-hosted) to run CRSNa on a Mac, accept reports from a phone on the same Wi-Fi network, and review live audio alerts.
