@@ -1,0 +1,18 @@
+:root {
+  color-scheme: light;
+  --crsna-ink: #171c24;
+  --crsna-muted: #5b6474;
+  --crsna-line: #e3e7ed;
+  --crsna-panel: #f7f8fa;
+  --crsna-accent: #204fb8;
+  --crsna-yellow: #ffe900;
+  --crsna-font: Inter, system-ui, sans-serif;
+}
+
+.crsna-mark {
+  display: block;
+  flex: none;
+  background: var(--crsna-yellow);
+  padding: 4px;
+  border-radius: 6px;
+}

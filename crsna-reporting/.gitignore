@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-pages/
+dist-self-hosted/
+.data/
+.openai/*.local.*
+.env
+.env.*
+!.env.example

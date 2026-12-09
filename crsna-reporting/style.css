@@ -1,0 +1,103 @@
+body {
+  margin: 0;
+  background: var(--crsna-panel);
+  color: var(--crsna-ink);
+  font: 1rem/1.5 var(--crsna-font);
+}
+.report-page {
+  box-sizing: border-box;
+  max-width: 43rem;
+  margin-inline: auto;
+  padding-top: max(clamp(1.5rem, 4vw, 3rem), calc(env(safe-area-inset-top) + 1rem));
+  padding-right: max(1.25rem, calc(env(safe-area-inset-right) + 1rem));
+  padding-bottom: max(2rem, calc(env(safe-area-inset-bottom) + 1rem));
+  padding-left: max(1.25rem, calc(env(safe-area-inset-left) + 1rem));
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 1.25rem;
+  font-size: 17px;
+  font-weight: 700;
+}
+.report-card {
+  padding: 2rem;
+  border: 1px solid var(--crsna-line);
+  border-radius: 10px;
+  background: white;
+}
+
+@media (max-width: 36rem) {
+  body { background: white; }
+  .brand { margin-bottom: 1.5rem; }
+  .report-card { padding: 0; border: 0; }
+}
+
+.heading-row { display: flex; align-items: center; gap: 8px; }
+.heading-row h1 {
+  margin: 0;
+  font-size: clamp(1.625rem, 4vw, 2rem);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -.035em;
+}
+.report, .confirmation { padding-top: 1.25rem; }
+fieldset { display: grid; gap: 1rem; margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+.field { display: grid; gap: 6px; }
+.select { position: relative; }
+.select select {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  appearance: none;
+  padding: 8px 40px 8px 12px;
+  border: 1px solid #cbd2dc;
+  border-radius: 8px;
+  background: rgb(var(--bg-white));
+  color: var(--crsna-ink);
+  cursor: pointer;
+  font: inherit;
+}
+.select svg { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.select select:focus-visible, .heading-row h1:focus-visible { outline: 2px solid rgb(var(--otl-primary-300)); outline-offset: 2px; }
+.field .report-input input, .field .report-description { font-size: 1rem; }
+.field .report-input input { min-height: 48px; }
+.field .report-description { min-height: 7rem; resize: vertical; }
+.photo { width: 100%; max-height: 160px; object-fit: contain; object-position: left; border-radius: 8px; }
+.photo-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.report-page .photo-button, .report-page .copy-button, .report-page .email-button, .report-page .primary { min-height: 44px; touch-action: manipulation; }
+.report-page .primary { width: 100%; min-height: 48px; justify-content: center; margin-top: 1.25rem; }
+.error { margin: 8px 0 0; color: rgb(var(--txt-danger)); }
+.success-icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgb(var(--bg-success-100));
+  color: rgb(var(--txt-success));
+  animation: confirm 160ms ease-out both;
+}
+.success-icon svg { width: 18px; height: 18px; }
+@keyframes confirm { from { opacity: 0; } to { opacity: 1; } }
+.reference { margin: 0; }
+.reference dt { font-weight: 600; font-size: .875rem; }
+.report-page .copy-button { margin-top: 12px; }
+.copy-status { margin: 6px 0 0; color: rgb(var(--txt-black-700)); font-size: .875rem; }
+.copy-status:empty { margin: 0; }
+dd { margin: 4px 0 0; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { .report-page *, .report-page *::before, .report-page *::after { animation: none; transition: none; } }
+
+.report-email { display: grid; justify-items: start; gap: 8px; margin-top: 12px; }
+.report-email .field { width: 100%; }
+.email-status { margin: 0; color: rgb(var(--txt-success)); font-size: .875rem; }
+.email-status:empty { display: block; position: absolute; }
+
+.report-node { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 9px 0 0; padding-bottom: 9px; border-bottom: 1px solid var(--crsna-line); font-size: .875rem; }
+.report-node div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; }
+.report-node dt { color: var(--crsna-muted); }
+.report-node dd { margin: 0; font-weight: 600; }
+.confirmation-note { margin: 16px 0 0; font-size: .875rem; }
+.confirmation-note a { text-decoration: underline; text-underline-offset: 2px; }

@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS report_contacts (
+  report_id TEXT PRIMARY KEY NOT NULL REFERENCES reports(id) ON DELETE CASCADE,
+  email TEXT NOT NULL
+);

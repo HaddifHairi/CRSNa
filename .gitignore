@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.DS_Store
+certs/
+oscore/
+logs/
+backend/.data/
+crsna-embedded/firmware/crsna_node/local_config.h
+crsna-embedded/firmware/crsna_node/recording.h
+crsna-embedded/firmware/crsna_node/impact_model.h
+crsna-embedded/firmware/crsna_node/build/
+crsna-embedded/ml/runs/
