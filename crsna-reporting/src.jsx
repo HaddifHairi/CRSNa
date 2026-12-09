@@ -7,17 +7,18 @@ import { Label } from '@govtechmy/myds-react/label';
 import { TextArea } from '@govtechmy/myds-react/textarea';
 import '@govtechmy/myds-style/full.css';
 import { categories } from './reports.mjs';
-import { getNodeDetails } from './nodes.mjs';
+import { defaultNodeId, getNodeDetails } from './nodes.mjs';
 import { onPages, requestApi, sitePath } from './app-endpoints.mjs';
 import './ui.css';
 import './style.css';
 
-const { id: node, location: site } = getNodeDetails(new URLSearchParams(location.search).get('node'));
+const requestedNode = new URLSearchParams(location.search).get('node');
+const { id: node, location: site } = getNodeDetails(requestedNode || defaultNodeId);
 const initial = { category: '', location: site, description: '' };
-const savedTitle = onPages ? 'Saved in this browser' : 'Report submitted';
+const savedTitle = onPages ? 'Report saved' : 'Report submitted';
 const supportEmail = import.meta.env.MODE === 'self-hosted' ? import.meta.env.VITE_CRSNA_CONTACT_EMAIL : 'civrel@crsna.com';
 
-if (node && site) {
+if (requestedNode && node && site) {
   requestApi('/api/node-visits/' + node, { method: 'POST', keepalive: true }).catch(() => {});
 }
 
@@ -200,7 +201,6 @@ function App() {
         <div><dt>Node ID</dt><dd>{node}</dd></div>
         {site && <div><dt>Node location</dt><dd>{site}</dd></div>}
       </dl>}
-      {onPages && !reference && <p className="confirmation-note">Use sample details. Reports stay in this browser.</p>}
       {reference ? <section className="confirmation">
         <dl className="reference"><dt>Reference number</dt><dd ref={referenceText}>{reference}</dd></dl>
         <Button type="button" size="medium" variant="default-outline" className="copy-button" onClick={copyReference}>

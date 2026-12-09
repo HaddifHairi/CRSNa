@@ -77,7 +77,9 @@ for (const width of [320, 390, 860]) {
         assert(control.getBoundingClientRect().height >= 44, id + ' is too small for touch');
         assert(Number.parseFloat(win.getComputedStyle(control).fontSize) >= 16, id + ' text is too small on mobile');
       }
-      assert(!doc.querySelector('.report-node'), 'the form exposes empty node fields with no node selected');
+      assert(doc.querySelector('.report-node')?.textContent.includes('CRSNA-001'), 'the default node is missing');
+      assert(doc.querySelector('#location').value === 'ITB Kampus Ganesha', 'the default location is missing');
+      assert(!doc.querySelector('.confirmation-note'), 'the form exposes sample or storage instructions');
       submit.focus();
       submit.scrollIntoView({ block: 'end', behavior: 'instant' });
       await until(() => {
@@ -102,16 +104,21 @@ for (const node of [nodeSites[0], nodeSites.at(-1)]) {
 for (const clipboardAvailable of [true, false]) {
   const node = clipboardAvailable ? nodeSites[0] : nodeSites.at(-1);
   await check('Report confirmation with ' + (clipboardAvailable ? 'clipboard access' : 'clipboard fallback'), () =>
-    fixture('/?node=' + node.id, 390, 650, async (doc, win) => {
+    fixture(clipboardAvailable ? '/' : '/?node=' + node.id, 390, 650, async (doc, win) => {
       await until(() => doc.querySelector('#category'));
       const category = doc.querySelector('#category');
       setValue(win, category, category.options[1].value, 'change');
+      if (clipboardAvailable) {
+        setValue(win, doc.querySelector('#location'), 'Alternate issue location');
+        assert(doc.querySelector('.report-node').textContent.includes('ITB Kampus Ganesha'),
+          'editing the issue location changed the node location');
+      }
       setValue(win, doc.querySelector('#description'), 'Browser confirmation fixture ' + node.id);
       assert(doc.querySelector('form.report button[type=submit]').textContent === (onPages ? 'Save report' : 'Submit report'),
         'the action does not match where the report is stored');
       doc.querySelector('form.report button[type=submit]').click();
       await until(() => doc.querySelector('.reference dd'));
-      assert(doc.querySelector('#report-title').textContent === (onPages ? 'Saved in this browser' : 'Report submitted'),
+      assert(doc.querySelector('#report-title').textContent === (onPages ? 'Report saved' : 'Report submitted'),
         'the report confirmation misstates where the report went');
       const reference = doc.querySelector('.reference dd').textContent;
       assert(reference.length > 0, 'no reference appeared after submission');
@@ -142,6 +149,8 @@ await check('Report search respects status and All reports resets the view', () 
     await until(() => buttonText(doc, 'Browser confirmation fixture CRSNA-001'));
     buttonText(doc, 'All reports').click();
     await until(() => buttonText(doc, 'Closed'));
+    assert(buttonText(doc, 'Browser confirmation fixture CRSNA-001').closest('tr').textContent.includes('Alternate issue location'),
+      'the edited issue location was not saved');
     const search = () => doc.querySelector('input[type=search]');
     buttonText(doc, 'Closed').click();
     await until(() => buttonText(doc, 'Closed').getAttribute('aria-pressed') === 'true');
