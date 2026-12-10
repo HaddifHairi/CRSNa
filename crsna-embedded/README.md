@@ -4,6 +4,10 @@
 
 With USB disconnected, wire the INMP441 to a classic ESP32 Dev Module.
 
+![Two breadboard layouts for the INMP441 and ESP32](docs/inmp441-wiring.png)
+
+Use the illustration for component placement and the table below for electrical connections. Some illustrated wire paths and breadboard coordinates conflict with the pin mapping. Check the labels printed on your boards before connecting power.
+
 | INMP441 | ESP32 |
 | --- | --- |
 | SCK | GPIO26 |
@@ -11,6 +15,8 @@ With USB disconnected, wire the INMP441 to a classic ESP32 Dev Module.
 | SD | GPIO34 |
 | VDD | 3V3 |
 | GND and L/R | GND |
+
+Wire a latching switch between **GPIO27** and **GND**. Close it to start capture. Open it to stop capture.
 
 Grounding L/R selects the left slot. If the breakout lacks an SD pull-down, the [INMP441 datasheet](https://invensense.tdk.com/wp-content/uploads/2015/02/INMP441.pdf#page=11) specifies 100 kΩ from SD to GND.
 
